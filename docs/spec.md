@@ -8,7 +8,7 @@
 |-|-|
 | Host | Go daemon, 6,000 lines plus tests, LaunchAgent `com.jkrumm.walkingpad` on the mini, connected to the P1 right now |
 | Live build | `cd86289` from 2026-05-21; 12 later commits on master were never deployed, including the BLE library bump |
-| API | 10 routes on `127.0.0.1:7706`, loopback only, optional bearer token |
+| API | 10 routes on `127.0.0.1:7706`, loopback only, optional bearer token. `GET /summary/days` was added later, bringing the count to 11; see [the current API](protocol.md#8-http-api). |
 | Data | SQLite on the mini, every closed session synced to Argo |
 | Control surface | `raycast/`, 2,600 lines, defaults to loopback, so it only works on the mini |
 | Last session | 2026-07-31 |
