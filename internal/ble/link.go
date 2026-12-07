@@ -245,10 +245,9 @@ func (l *Link) resolveAddr(ctx context.Context) (string, error) {
 // serveLoop runs the active-link loop and returns the disconnect reason.
 // nil = clean shutdown via ctx; non-nil = watchdog or write failure.
 func (l *Link) serveLoop(ctx context.Context, client LinkClient) error {
-	// Prime the device — the connect command worked because the existing
-	// `connect` CLI uses the same pattern: beep + ask_stats so notifications
-	// start flowing immediately.
-	_ = client.Write(EncodeBeep())
+	// Prime the device with ask_stats so notifications start flowing
+	// immediately. No beep: the watchdog reconnects an idle pad every hour or
+	// two, and each one would sound the buzzer.
 	_ = client.Write(EncodeAskStats())
 
 	pollTicker := time.NewTicker(l.cfg.PollInterval)
