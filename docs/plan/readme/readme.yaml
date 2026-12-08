@@ -1,0 +1,9 @@
+title: Rewrite the README for the host plus app shape
+kind: docs
+after:
+  - app-install
+facts:
+  why: README.md describes a daemon plus Raycast extension that runs on the mini only. After app-install the product is a Go host on the machine next to the pad and a Swift menu bar app on the machine with a person at it.
+  what: README.md, docs/images/ (screenshots from `make snapshots`), AGENTS.md where it contradicts the README. No code.
+  change: "Rewrite the README around the two parts: what each does, the diagram from docs/spec.md, install of the host (make deploy) and of the app, the remote listener and token, configuration, troubleshooting. Say plainly that this is a personal tool for the P1 over WiLink and name the alternatives a reader with another pad should look at (docs/spec.md lists what was found on 2026-11-20; check each link before citing it). Follow ~/SourceRoot/brain/voice.md and run the finished text through the prose skill."
+  acceptance: Every command in the README runs as written on the mini; every link answers 200; the screenshots are the current snapshots; `make check` passes.

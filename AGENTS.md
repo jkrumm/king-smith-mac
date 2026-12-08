@@ -6,7 +6,7 @@
 > `bin/walkingpad`, installed to `/Applications/WalkingPad.app/Contents/MacOS/walkingpad`.
 >
 > **Where this is going.** The Go daemon stays the host; a Swift menu bar app under
-> `apple/` becomes its client. Design: `docs/spec.md`. Rows: `docs/plan.yaml`.
+> `apple/` becomes its client. Design: `docs/spec.md`. Rows: `docs/plan/`.
 > How the factory ships the repo: `project.yaml`.
 
 Per-project guidance for coding agents. The global config (`~/.claude/CLAUDE.md` for Claude Code) applies; this file adds project-specific rules.

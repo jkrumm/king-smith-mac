@@ -1,0 +1,20 @@
+title: Menu bar item, control popover, global hotkeys and settings
+seat:
+  tier: opus
+  effort: high
+lane: apple
+after:
+  - "#2594"
+facts:
+  why: "The owner controls the belt from the MacBook and has had no control surface there since the Raycast extension stayed on the mini; his last session is from 2026-07-31. docs/spec.md is the design: a SwiftUI menu bar app that is a client of the host's HTTP API and owns no Bluetooth and no database."
+  what: apple/ only (the app target and the local package app-skeleton created). No Go change. The API contract is docs/protocol.md section 8 and the golden files under contracts/.
+  change: |-
+    1. Host connection: base URL and bearer token from settings, the token in the Keychain. A store in the package polls GET /status every 1 s while a session is active or the popover is open and every 10 s otherwise, and maps the answers to one state: unconfigured, host unreachable, unauthorized, pad disconnected, standby, starting, active, stopping.
+    2. Menu bar item (MenuBarExtra, window style, LSUIElement): speed, elapsed time and distance while walking; today's distance when idle; a distinct symbol when the host is unreachable or the pad is disconnected.
+    3. Popover: the current speed large; one state-aware Start/Stop button (POST /start with the default start speed, POST /stop); a speed stepper in 0.5 km/h steps within 0.5 to 6.0 (POST /speed) and a few preset speeds; time, distance, steps and kcal of the session; today's totals. POST /start blocks 4 to 5 s on the host because it waits for the belt to reach ACTIVE before it sets the speed (AGENTS.md gotcha 10): show progress, disable the controls, use a request timeout of at least 15 s.
+    4. Global hotkeys for toggle, speed up and speed down, configurable, with the KeyboardShortcuts package pinned as ~/SourceRoot/iris/apple/project.yml pins it.
+    5. Settings as a Window scene (ntfy-mac avoids the Settings scene; ~/SourceRoot/ntfy-mac/AGENTS.md says why): host URL, token, default start speed (POST /pref/start-speed), launch at login through SMAppService.mainApp (reference ~/SourceRoot/ntfy-mac/Sources/NtfyPlatform/SMAppServiceLoginItem.swift), hotkeys.
+    6. An offscreen snapshot harness (`make snapshots`; reference: ntfy-mac's Makefile target and its AGENTS.md section "UI snapshots") that renders the popover and settings in each state against a stub host. Look at the PNGs yourself before shipping.
+    7. Look: native macOS 26 SwiftUI, system materials, SF Symbols, no custom chrome. raycast/src/controller.tsx and raycast/src/lib/charts.ts show which data the owner likes to see together (activity ring, sparkline).
+    Never send POST /start, /stop, /speed or /pref to the live host from a test or a proof: the belt is a physical machine and the owner does the first live start in row app-install. Reading GET /status and GET /sessions on http://127.0.0.1:7706 is fine.
+  acceptance: Package tests cover the state mapping from fixture /status payloads (every belt_state, connected false, 401, a timeout) and the switch of the polling interval; snapshots exist for unconfigured, host unreachable, standby, active and stopping, in light and dark; the app started on the mini against http://127.0.0.1:7706 shows the live standby state and today's totals (a snapshot or log line proves it); `make check-fast` passes and CI is green on the pushed commit.

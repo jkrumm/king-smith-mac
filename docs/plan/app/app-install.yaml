@@ -1,0 +1,15 @@
+title: Sign and notarize the app, install it on the MacBook, first live start by the owner
+lane: apple
+after:
+  - app-menubar
+  - door
+facts:
+  why: "The app exists but runs nowhere the owner sits. docs/spec.md sets the distribution: no public release pipeline, a Developer ID signed and notarized build that the MacBook pulls from the mini after the owner approves one dialog."
+  what: scripts/ (signing, verification, install), Makefile, AGENTS.md. App source only for a defect the install finds; a larger defect is reported as its own signal.
+  change: |-
+    1. Read ~/SourceRoot/dotfiles/docs/apple-signing.md first (skill apple-signing). Copy and adapt from ~/SourceRoot/ntfy-mac/scripts: sign.sh, apple-credentials.sh, verify-signature.sh. Credentials come from `secrets-run read op://mini/apple-developer/<field>`; the team id goes into no tracked file and no log. Every xcodebuild and the notarization run through scripts/apple-slot.sh.
+    2. No portal step is expected: the app has no App Group, no Push and no sandbox, and the Developer ID Application certificate is on the mini (ntfy-mac releases with it). If a build names a missing capability, ask the owner with the click path from the reference; never strip an entitlement.
+    3. `make install-macbook`, copied from ~/SourceRoot/ntfy-mac/scripts/install-macbook.sh: one ask-human dialog, the MacBook rsyncs the bundle from the mini into ~/Applications/WalkingPad.app, verifies the signature, relaunches.
+    4. Hand over the connection in the same dialog or a second one: the door URL into the app's settings and the remote token (`walkingpad token` on the mini) into the MacBook's Keychain. The token must not appear in the dialog text, in argv, in a log or in a tracked file.
+    5. One ask to the owner with yes/no lines: the menu bar item shows the pad's state; Start in the popover starts the belt at the default speed; the speed hotkeys work; Stop ends the session and it shows in History and in Argo.
+  acceptance: scripts/verify-signature.sh passes on the build (Developer ID authority, hardened runtime, stapled); on the MacBook `spctl --assess --type execute --verbose ~/Applications/WalkingPad.app` says Notarized Developer ID and the app's version is the built commit; the owner's four answers are recorded in the ship note; `make check-fast` passes.

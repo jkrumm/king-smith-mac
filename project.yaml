@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jkrumm/software-factory/master/schema/project.schema.json
-# How the factory ships this project (software-factory docs/project.md). Design and rows: docs/spec.md, docs/plan.yaml.
+# How the factory ships this project (software-factory docs/project.md). Design and rows: docs/spec.md, docs/plan/.
 apiVersion: factory/v2
 name: walkingpad-mac
 deploy:

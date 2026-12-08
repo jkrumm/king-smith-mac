@@ -1,6 +1,6 @@
 # Release build and MacBook install of the menu bar app
 
-How `make app-release`, `make verify-app` and `make install-macbook` work, and why. Row: `app-install` in `docs/plan.yaml`.
+How `make app-release`, `make verify-app` and `make install-macbook` work, and why. Row: `app-install` in `docs/plan/app/`.
 
 `make app-release` builds Release (`apple/.dd-release`, arm64, `MARKETING_VERSION` is the
 `scripts/build-version.sh` sha, `CURRENT_PROJECT_VERSION` the commit count), copies it to
