@@ -1,0 +1,13 @@
+title: History window with sessions, totals and charts
+lane: apple
+after:
+  - app-menubar
+facts:
+  why: Walking statistics are visible only in Argo today. The owner wants the same view in the app; the data is already in the host's SQLite and reachable through the API, so the app needs no Argo (docs/spec.md).
+  what: apple/ (a History window and its package code); internal/api and internal/store with tests and docs/protocol.md section 8 where an aggregate is missing; contracts/ for any new response.
+  change: |-
+    1. A History window: sessions grouped by day (GET /sessions, paged), a detail view (GET /sessions/{uuid}), totals for the current week and month, and a bar chart of distance per day over the last 30 and 90 days with Swift Charts.
+    2. GET /summary accepts day, week and month only and returns one total. Add what the chart needs to the Go API (for example totals per day between two dates), with table-driven tests, a golden file under contracts/ and docs/protocol.md section 8, and deploy it.
+    3. Empty and error states: no sessions in the range, host unreachable.
+    The mini's database holds real sessions up to 2026-07-31; read them through GET on http://127.0.0.1:7706 to judge the look with real numbers. Send no belt command.
+  acceptance: Go tests cover the new aggregate, including a day without sessions and a session that crosses midnight; the Swift client decodes its golden file; snapshots show the History window with fixture data and in the empty state; `make check` passes locally for the Go part, `make check-fast` passes and CI is green.

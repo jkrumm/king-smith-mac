@@ -1,0 +1,13 @@
+title: Add a token-guarded remote listener to the host API
+after:
+  - rename-sweep
+facts:
+  why: "The API binds 127.0.0.1:7706 on the mini and the owner sits at the MacBook, so nothing he uses can reach it. The Swift app (docs/spec.md) and launcher commands will reach the host through a tailnet door on the mini. POST /start moves a physical belt, so the remote path needs a bearer token on every request. The loopback consumers must keep working without one: the mini's Kuma door probes GET /status on 7706, and `walkingpad status` reads it."
+  what: internal/config, internal/api, internal/serve, cmd/walkingpad, their tests, docs/protocol.md section 8, README.md (Configuration), AGENTS.md. No BLE, session or store change.
+  change: |-
+    Today [daemon] http_token (env KSWP_HTTP_TOKEN) guards every route except /health on the one listener; with it set the Kuma probe would get 401. Keep that listener and its behaviour as they are and add a second one:
+    1. [daemon] remote_port (default 0, off). The remote listener binds 127.0.0.1 (the mini's Caddy door terminates TLS and forwards to it), serves the same routes, and answers 401 to any request without the right bearer token, /health included or not as you judge; say which in docs/protocol.md.
+    2. The remote token: when remote_port is set and no token is configured, create 32 random bytes as hex in <data dir>/remote-token with mode 0600 on first start and reuse it afterwards. `walkingpad token` prints it. The token never goes to a log line.
+    3. Compare the token in constant time.
+    4. Enable it on the mini: pick a free port by the mini's registry rules (dotfiles skill mini-service, ~/SourceRoot/dotfiles/config/mini/services.yaml), set it in the live config, deploy. State the port in the ship note: the dotfiles row `door` reads it there.
+  acceptance: "Table-driven tests show: the remote listener answers 401 without a token and with a wrong one and 200 with the right one on GET /status and POST /stop (against the fake controller); the loopback listener behaves as before with and without http_token; with remote_port 0 no second listener starts. On the mini `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:<remote_port>/status` prints 401, with the header 200, and GET http://127.0.0.1:7706/status still prints 200 without a header; `make check` passes."

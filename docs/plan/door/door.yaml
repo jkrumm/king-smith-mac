@@ -1,0 +1,9 @@
+title: Tailnet door for the WalkingPad host API
+repo: dotfiles
+after:
+  - host-remote-api
+facts:
+  why: walkingpad-mac's host daemon on the mini now serves a token-guarded remote listener on loopback (plan row host-remote-api of walkingpad-mac; its ship note names the port). The owner's MacBook app must reach it over the tailnet with TLS, like every other dev app's door on the mini.
+  what: "The door registry and Caddy configuration this repo already uses for a mini app door, config/mini/services.yaml (the new port), docs/architecture.md. Not kuma-door/registry.json: the Kuma probe stays on the loopback port 7706."
+  change: Add a door named walkingpad that forwards to the remote listener's port on 127.0.0.1, reachable from the owner's devices by the same tailnet ACL as the other doors. Register the port. Follow skill mini-service.
+  acceptance: From the mini, GET https://<the new door>/status answers 401 without a token and 200 with the token `walkingpad token` prints; the door appears in the registry the other doors are in; `make verify` passes.
