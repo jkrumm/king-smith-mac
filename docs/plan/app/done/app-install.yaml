@@ -3,6 +3,9 @@ lane: apple
 after:
   - app-menubar
   - door
+issue: 2760
+outcome: done
+closed: 2026-11-22T11:02:40.822Z
 facts:
   why: "The app exists but runs nowhere the owner sits. docs/spec.md sets the distribution: no public release pipeline, a Developer ID signed and notarized build that the MacBook pulls from the mini after the owner approves one dialog."
   what: scripts/ (signing, verification, install), Makefile, AGENTS.md. App source only for a defect the install finds; a larger defect is reported as its own signal.

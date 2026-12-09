@@ -1,5 +1,8 @@
 title: Deploy master to the mini with a rollback, add make version and a mid-session deploy guard
 kind: chore
+issue: 2596
+outcome: done
+closed: 2026-11-20T18:29:42.813Z
 facts:
   why: The live host daemon on the mini is build cd86289 from 2026-05-21 (GET /health says "cd86289-dirty"). Master has 12 later commits that were never deployed, among them the bump of tinygo.org/x/bluetooth from v0.10.0 to v0.16.0 and of modernc.org/sqlite. The repo joined the factory on 2026-11-20 with deploy.mode make (project.yaml), so every later host row runs `make deploy`, and the factory's Watch reads `make version`, which does not exist. The first deploy of the untested BLE library therefore needs a rollback at hand, and a deploy must never cut a walking session.
   what: Makefile (deploy, verify, new version and rollback targets), scripts/ (install and bundle scripts), AGENTS.md (sections Deploy and Verify & Monitor). No Go source change unless the deployed build fails on the hardware.

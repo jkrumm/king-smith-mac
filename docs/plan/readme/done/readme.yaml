@@ -2,6 +2,9 @@ title: Rewrite the README for the host plus app shape
 kind: docs
 after:
   - app-install
+issue: 2973
+outcome: done
+closed: 2026-11-22T14:07:35.176Z
 facts:
   why: README.md describes a daemon plus Raycast extension that runs on the mini only. After app-install the product is a Go host on the machine next to the pad and a Swift menu bar app on the machine with a person at it.
   what: README.md, docs/images/ (screenshots from `make snapshots`), AGENTS.md where it contradicts the README. No code.

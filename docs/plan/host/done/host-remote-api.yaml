@@ -1,6 +1,9 @@
 title: Add a token-guarded remote listener to the host API
 after:
   - rename-sweep
+issue: 2639
+outcome: done
+closed: 2026-11-20T18:55:17.470Z
 facts:
   why: "The API binds 127.0.0.1:7706 on the mini and the owner sits at the MacBook, so nothing he uses can reach it. The Swift app (docs/spec.md) and launcher commands will reach the host through a tailnet door on the mini. POST /start moves a physical belt, so the remote path needs a bearer token on every request. The loopback consumers must keep working without one: the mini's Kuma door probes GET /status on 7706, and `walkingpad status` reads it."
   what: internal/config, internal/api, internal/serve, cmd/walkingpad, their tests, docs/protocol.md section 8, README.md (Configuration), AGENTS.md. No BLE, session or store change.

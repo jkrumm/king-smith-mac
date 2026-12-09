@@ -5,6 +5,9 @@ seat:
 lane: apple
 after:
   - "#2594"
+issue: 2617
+outcome: done
+closed: 2026-11-20T18:06:38.778Z
 facts:
   why: "The owner controls the belt from the MacBook and has had no control surface there since the Raycast extension stayed on the mini; his last session is from 2026-07-31. docs/spec.md is the design: a SwiftUI menu bar app that is a client of the host's HTTP API and owns no Bluetooth and no database."
   what: apple/ only (the app target and the local package app-skeleton created). No Go change. The API contract is docs/protocol.md section 8 and the golden files under contracts/.

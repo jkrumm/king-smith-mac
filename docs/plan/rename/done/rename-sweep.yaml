@@ -5,6 +5,9 @@ seat:
   effort: medium
 after:
   - host-deploy-head
+issue: 2636
+outcome: done
+closed: 2026-11-20T18:46:17.963Z
 facts:
   why: The repo was renamed from king-smith-walkingpad-mac to walkingpad-mac on 2026-11-20 (GitHub redirects the old URL; the checkout is ~/SourceRoot/walkingpad-mac). The Go module path, the cmd directory, the Makefile, lefthook.yml, README.md, AGENTS.md and docs/protocol.md still carry the old name.
   what: go.mod and every import, cmd/king-smith-walkingpad-mac (becomes cmd/walkingpad), Makefile, lefthook.yml, scripts/, README.md, AGENTS.md, docs/protocol.md. Not raycast/, not the env prefix KSWP_ (the live LaunchAgent plist exports it), not the data directory ~/Library/Application Support/WalkingPad, not the bundle id com.jkrumm.walkingpad.

@@ -2,6 +2,9 @@ title: History window with sessions, totals and charts
 lane: apple
 after:
   - app-menubar
+issue: 2629
+outcome: done
+closed: 2026-11-20T18:29:44.244Z
 facts:
   why: Walking statistics are visible only in Argo today. The owner wants the same view in the app; the data is already in the host's SQLite and reachable through the API, so the app needs no Argo (docs/spec.md).
   what: apple/ (a History window and its package code); internal/api and internal/store with tests and docs/protocol.md section 8 where an aggregate is missing; contracts/ for any new response.
